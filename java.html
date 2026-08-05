@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java - Question Papers</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .back-link{
+            display:inline-block;
+            margin:20px 0 0 20px;
+            color:#1565c0;
+            text-decoration:none;
+            font-weight:bold;
+        }
+        .back-link:hover{
+            text-decoration:underline;
+        }
+        .papers-list{
+            max-width:900px;
+            margin:20px auto 40px;
+            padding:0 20px;
+        }
+        .paper-row{
+            background:white;
+            border-radius:12px;
+            padding:18px 24px;
+            margin-bottom:16px;
+            box-shadow:0 5px 12px rgba(0,0,0,.1);
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            flex-wrap:wrap;
+            gap:12px;
+        }
+        .paper-info h3{
+            color:#1565c0;
+            margin-bottom:4px;
+        }
+        .paper-info p{
+            color:#555;
+            font-size:14px;
+        }
+        .paper-actions{
+            display:flex;
+            gap:10px;
+        }
+        .btn{
+            display:inline-block;
+            text-decoration:none;
+            padding:10px 18px;
+            border-radius:6px;
+            font-size:14px;
+            border:none;
+            cursor:pointer;
+            font-family:inherit;
+        }
+        .btn-view{
+            background:#1e88e5;
+            color:white;
+        }
+        .btn-view:hover{
+            background:#0d47a1;
+        }
+        .btn-download{
+            background:#43a047;
+            color:white;
+        }
+        .btn-download:hover{
+            background:#2e7031;
+        }
+
+        /* Modal viewer */
+        .modal-overlay{
+            display:none;
+            position:fixed;
+            top:0; left:0; right:0; bottom:0;
+            background:rgba(0,0,0,.7);
+            z-index:1000;
+            justify-content:center;
+            align-items:center;
+        }
+        .modal-overlay.active{
+            display:flex;
+        }
+        .modal-box{
+            background:white;
+            width:90%;
+            height:90%;
+            border-radius:10px;
+            overflow:hidden;
+            display:flex;
+            flex-direction:column;
+        }
+        .modal-header{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:12px 20px;
+            background:#1e88e5;
+            color:white;
+        }
+        .modal-header h3{
+            font-size:16px;
+        }
+        .modal-close{
+            background:none;
+            border:none;
+            color:white;
+            font-size:22px;
+            cursor:pointer;
+            line-height:1;
+        }
+        .modal-body{
+            flex:1;
+        }
+        .modal-body iframe{
+            width:100%;
+            height:100%;
+            border:none;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>📗 Java Question Papers</h1>
+    <p>Previous Year Question Papers</p>
+</header>
+
+<a href="../index.html" class="back-link">&larr; Back to Subjects</a>
+
+<div class="papers-list">
+
+    <div class="paper-row">
+        <div class="paper-info">
+            <h3>April 2026</h3>
+            <p>53601 / 126C2A / 127C2A / 225C3A / 220C4A / 241C4A — 75 marks, 3 hours</p>
+        </div>
+        <div class="paper-actions">
+            <button class="btn btn-view" onclick="openPdf('../pdfs/APR_2026_126c2a-1.pdf', 'April 2026')">View</button>
+            <a class="btn btn-download" href="../pdfs/APR_2026_126c2a.pdf" download="Java_April_2026.pdf">Download</a>
+        </div>
+    </div>
+
+</div>
+
+<!-- PDF Viewer Modal -->
+<div class="modal-overlay" id="pdfModal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3 id="modalTitle">Question Paper</h3>
+            <button class="modal-close" onclick="closePdf()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <iframe id="pdfFrame" src=""></iframe>
+        </div>
+    </div>
+</div>
+
+<footer>
+    © 2026 Question Paper Portal
+</footer>
+
+<script>
+    function openPdf(url, title) {
+        document.getElementById('pdfFrame').src = url;
+        document.getElementById('modalTitle').textContent = title;
+        document.getElementById('pdfModal').classList.add('active');
+    }
+
+    function closePdf() {
+        document.getElementById('pdfModal').classList.remove('active');
+        document.getElementById('pdfFrame').src = '';
+    }
+
+    // Close modal when clicking outside the box
+    document.getElementById('pdfModal').addEventListener('click', function(e) {
+        if (e.target === this) closePdf();
+    });
+</script>
+
+</body>
+</html>
